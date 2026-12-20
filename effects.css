@@ -1,0 +1,78 @@
+/* =====================================================
+   Café Manager - Visual effects layer
+   Load AFTER style.css. Vector art = sharp at Full HD/4K.
+   ===================================================== */
+
+/* ---------- Animated background ---------- */
+.bg-art { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .42; animation: drift 24s ease-in-out infinite alternate; }
+.b1 { width: 560px; height: 560px; background: #c8803f; top: -180px; left: -140px; }
+.b2 { width: 500px; height: 500px; background: #8a4b24; bottom: -160px; right: -120px; animation-delay: -9s; }
+.b3 { width: 380px; height: 380px; background: #e0b07a; top: 38%; left: 55%; opacity: .22; animation-delay: -15s; }
+@keyframes drift { to { transform: translate(90px, 60px) scale(1.18); } }
+.bean { position: absolute; bottom: -50px; width: 14px; height: 22px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: linear-gradient(135deg, #7a4222, #3b1d0d); opacity: .26; animation: beanUp linear infinite; }
+.bean::after { content: ""; position: absolute; left: 50%; top: 12%; bottom: 12%; width: 2px; margin-left: -1px;
+  background: rgba(255, 255, 255, .35); border-radius: 2px; transform: rotate(12deg); }
+@keyframes beanUp { to { transform: translateY(-120vh) rotate(420deg); } }
+
+/* ---------- Hero banner ---------- */
+.hero {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center;
+  min-height: 230px; margin-bottom: 22px; padding: 32px 38px; border-radius: 28px; color: #fff;
+  background: radial-gradient(500px 260px at 85% 40%, rgba(240, 178, 122, .35), transparent 70%),
+              linear-gradient(120deg, rgba(28, 14, 6, .94), rgba(80, 40, 18, .86) 55%, rgba(138, 75, 36, .78)),
+              var(--hero-photo, none), linear-gradient(120deg, #2a1409, #6b3a1a);
+  background-size: cover; background-position: center; box-shadow: var(--sh-lg); animation: rise .5s ease both;
+}
+.hero h2 { margin: 0 0 8px; font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.hero p { margin: 0 0 20px; opacity: .85; max-width: 46ch; }
+.hero-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.hc { padding: 9px 16px; border-radius: 14px; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(10px); }
+.hc b { display: block; font-size: 1.25rem; letter-spacing: -.02em; text-transform: none; }
+.hero-art svg { width: 100%; height: 210px; overflow: visible; }
+.ly1 { transform: translate(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -12px)); transition: transform .15s linear; }
+.ly2 { transform: translate(calc(var(--px, 0) * 26px), calc(var(--py, 0) * 18px)); transition: transform .15s linear; }
+.float { animation: bob 5s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.twinkle { animation: tw 2.6s ease-in-out infinite; }
+@keyframes tw { 50% { opacity: .15; } }
+
+/* ---------- Steam (cups) ---------- */
+.steam { fill: none; stroke: var(--mu); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 30; opacity: 0; animation: steam 3.2s ease-in-out infinite; }
+.steam:nth-of-type(2) { animation-delay: .8s; } .steam:nth-of-type(3) { animation-delay: 1.6s; }
+.hero .steam, .login-art .steam { stroke: rgba(255, 255, 255, .85); }
+@keyframes steam { 0% { stroke-dashoffset: 30; opacity: 0; } 35% { opacity: .9; } 100% { stroke-dashoffset: -30; opacity: 0; } }
+
+/* ---------- Menu item cards: illustration, 3D tilt, spotlight ---------- */
+.item::before { content: none; }
+.ico { display: block; width: 68px; height: 68px; margin-bottom: 6px; filter: drop-shadow(0 8px 8px rgba(80, 40, 10, .28)); transition: transform .3s; }
+.ico svg { width: 100%; height: 100%; overflow: visible; }
+.item::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .4) 50%, transparent 60%); transform: translateX(-130%); transition: transform .7s; }
+.item:hover:not(:disabled)::after { transform: translateX(130%); }
+.item:hover:not(:disabled) {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  background-image: radial-gradient(170px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 128, 63, .3), transparent 70%);
+}
+.item:hover:not(:disabled) .ico { transform: scale(1.14) rotate(-5deg); }
+
+/* ---------- Login badge and receipt check ---------- */
+.login { padding-top: 40px; }
+.login-art { position: relative; width: 104px; height: 104px; margin: -92px auto 14px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--grad); box-shadow: 0 16px 36px rgba(154, 84, 40, .5); }
+.login-art::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--br2); opacity: .6; animation: ping 2.6s ease-out infinite; }
+@keyframes ping { to { transform: scale(1.35); opacity: 0; } }
+.login-art svg { width: 66px; height: 66px; overflow: visible; }
+.ok-check { display: block; width: 62px; height: 62px; margin: -4px auto 6px; }
+.ok-check path { stroke-dasharray: 50; stroke-dashoffset: 50; animation: draw .6s .25s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ---------- Full HD screens ---------- */
+@media (min-width: 1600px) {
+  .wrap { max-width: 1520px; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); }
+  .hero { min-height: 270px; padding: 40px 56px; }
+}
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 24px; } .hero-art { display: none; } }
