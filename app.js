@@ -247,7 +247,7 @@ function deleteItem(id) {
 
 function loginView() {
   return `<div class="login box">
-    <h1>☕ Café El3ayek☕</h1>
+    <h1>☕ Café Tarek@mahmoud☕</h1>
     <p class="mu" style="text-align:center">Sign in to continue</p>
     <form onsubmit="login(); return false">
       <p><label class="mu">Username</label><input id="lu" autocomplete="username" autofocus></p>
